@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.javafx.EmpruntsController"
+            prefWidth="1150" prefHeight="750">
+
+   <!-- BARRE HAUTE -->
+   <top>
+      <HBox spacing="10" alignment="CENTER_LEFT"
+            style="-fx-background-color: linear-gradient(to right, #0d47a1, #1565c0); -fx-padding:10 16;">
+         <Label text="📖 Gestion des Emprunts - Bibliothèque numérique"
+                style="-fx-text-fill:white; -fx-font-size:20; -fx-font-weight:bold;"/>
+         <Region HBox.hgrow="ALWAYS"/>
+         <TextField fx:id="searchEmprunt"
+                    promptText="🔍 Rechercher (livre, adhérent, matricule)..."
+                    prefWidth="300"
+                    style="-fx-background-radius:16; -fx-border-radius:16; -fx-padding:4;"/>
+         <Button fx:id="btnRetourDashboard"
+                 text="⬅ Dashboard"
+                 onAction="#handleRetourDashboard"
+                 style="-fx-background-color: #0d47a1; -fx-text-fill: white;
+                        -fx-font-weight:bold; -fx-background-radius:16; -fx-cursor:hand;"/>
+      </HBox>
+   </top>
+
+   <!-- CONTENU PRINCIPAL -->
+   <center>
+      <VBox spacing="0">
+
+         <!-- FILTRES RAPIDES -->
+         <HBox spacing="8" style="-fx-padding:8 12; -fx-background-color: #e3f2fd;">
+            <Label text="Filtrer :" style="-fx-font-weight:bold; -fx-padding:4 0;"/>
+            <ToggleButton fx:id="btnTous"     text="📋 Tous"        onAction="#handleFiltrerTous"
+                          style="-fx-cursor:hand;" selected="true"/>
+            <ToggleButton fx:id="btnEnCours"  text="⏳ En cours"    onAction="#handleFiltrerEnCours"
+                          style="-fx-cursor:hand;"/>
+            <ToggleButton fx:id="btnRetards"  text="⚠ En retard"   onAction="#handleFiltrerRetards"
+                          style="-fx-cursor:hand; -fx-text-fill:#0d47a1;"/>
+         </HBox>
+
+         <!-- TABLE + FORMULAIRE -->
+         <SplitPane dividerPositions="0.60" VBox.vgrow="ALWAYS">
+
+            <!-- TABLE EMPRUNTS -->
+            <VBox spacing="8" style="-fx-padding:12;">
+               <Label text="📋 Liste des emprunts"
+                      style="-fx-font-size:14; -fx-font-weight:bold;"/>
+
+               <TableView fx:id="tableEmprunts" VBox.vgrow="ALWAYS" prefHeight="500">
+                  <columns>
+                     <TableColumn fx:id="colId"                   text="ID"              prefWidth="45"/>
+                     <TableColumn fx:id="colLivre"                text="Livre"           prefWidth="200"/>
+                     <TableColumn fx:id="colAdherent"             text="Adhérent"        prefWidth="150"/>
+                     <TableColumn fx:id="colUtilisateur"          text="Agent"           prefWidth="110"/>
+                     <TableColumn fx:id="colDateEmprunt"          text="Date emprunt"    prefWidth="110"/>
+                     <TableColumn fx:id="colDateRetourPrevue"     text="Retour prévu"    prefWidth="110"/>
+                     <TableColumn fx:id="colDateRetourEffective"  text="Retour effectif" prefWidth="110"/>
+                     <TableColumn fx:id="colStatut"               text="Statut"          prefWidth="110"/>
+                     <TableColumn fx:id="colPenalite"             text="Pénalité"        prefWidth="100"/>
+                  </columns>
+               </TableView>
+
+               <!-- BOUTONS ACTION -->
+               <HBox spacing="8">
+                  <Button text="➕ Nouvel emprunt"
+                          onAction="#handleNouvelEmprunt"
+                          style="-fx-background-color: #1565c0; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+                  <Button text="💾 Enregistrer emprunt"
+                          onAction="#handleEnregistrerEmprunt"
+                          style="-fx-background-color: #1565c0; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+                  <Button text="📗 Enregistrer retour"
+                          onAction="#handleEnregistrerRetour"
+                          style="-fx-background-color: #1976d2; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+               </HBox>
+            </VBox>
+
+            <!-- FORMULAIRE EMPRUNT -->
+            <VBox spacing="10" style="-fx-background-color: #F8FBFD; -fx-padding:16; -fx-border-color: #e3f2fd; -fx-border-width: 0 0 0 2;">
+               <Label text="Détails de l'emprunt"
+                      style="-fx-font-size:15; -fx-font-weight:bold;"/>
+
+               <GridPane hgap="10" vgap="10">
+
+                  <Label text="ID"                GridPane.rowIndex="0"/>
+                  <TextField fx:id="idEmprunt"    GridPane.columnIndex="1" GridPane.rowIndex="0"
+                             disable="true" prefWidth="220"/>
+
+                  <Label text="Livre *"           GridPane.rowIndex="1"/>
+                  <ComboBox fx:id="livreCombo"    GridPane.columnIndex="1" GridPane.rowIndex="1"
+                            prefWidth="220" promptText="-- Sélectionner un livre --"/>
+
+                  <Label text="Adhérent *"        GridPane.rowIndex="2"/>
+                  <ComboBox fx:id="adherentCombo" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                            prefWidth="220" promptText="-- Sélectionner un adhérent --"/>
+
+                  <Label text="Date emprunt *"    GridPane.rowIndex="3"/>
+                  <DatePicker fx:id="dateEmprunt" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                              prefWidth="220"/>
+
+                  <Label text="Retour prévu *"    GridPane.rowIndex="4"/>
+                  <DatePicker fx:id="dateRetourPrevue" GridPane.columnIndex="1" GridPane.rowIndex="4"
+                              prefWidth="220"/>
+
+                  <Label text="Retour effectif"   GridPane.rowIndex="5"/>
+                  <DatePicker fx:id="dateRetourEffective" GridPane.columnIndex="1" GridPane.rowIndex="5"
+                              prefWidth="220" promptText="À renseigner lors du retour"/>
+
+                  <Label text="Pénalité"          GridPane.rowIndex="6"/>
+                  <TextField fx:id="penalite"     GridPane.columnIndex="1" GridPane.rowIndex="6"
+                             disable="true"
+                             style="-fx-text-fill:#0d47a1; -fx-font-weight:bold;"/>
+
+               </GridPane>
+
+               <!-- INFO PÉNALITÉ -->
+               <Label text="ℹ La pénalité est calculée automatiquement : 100 FCFA / jour de retard."
+                      style="-fx-font-size:11; -fx-text-fill:#7f8c8d; -fx-wrap-text:true;"/>
+
+               <Separator/>
+
+               <HBox spacing="10">
+                  <Button text="💾 Enregistrer emprunt"
+                          onAction="#handleEnregistrerEmprunt"
+                          style="-fx-background-color: #1565c0; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+                  <Button text="📗 Enregistrer retour"
+                          onAction="#handleEnregistrerRetour"
+                          style="-fx-background-color: #1976d2; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+                  <Button text="↩ Annuler"
+                          onAction="#handleAnnuler"
+                          style="-fx-background-color: #e3f2fd; -fx-text-fill: #0d47a1;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+               </HBox>
+
+            </VBox>
+         </SplitPane>
+      </VBox>
+   </center>
+
+</BorderPane>

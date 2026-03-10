@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.javafx.LivreController"
+            prefWidth="1150" prefHeight="750">
+
+   <!-- BARRE HAUTE -->
+   <top>
+      <HBox spacing="10" alignment="CENTER_LEFT"
+            style="-fx-background-color: linear-gradient(to right, #0d47a1, #1565c0); -fx-padding:10 16;">
+         <Label text="📚 Gestion des Livres - Bibliothèque numérique"
+                style="-fx-text-fill:white; -fx-font-size:20; -fx-font-weight:bold;"/>
+         <Region HBox.hgrow="ALWAYS"/>
+         <TextField fx:id="searchLivre"
+                    promptText="🔍 Rechercher (ISBN, titre, auteur)..."
+                    prefWidth="280"
+                    style="-fx-background-radius:16; -fx-border-radius:16; -fx-padding:4;"/>
+         <Button text="Rechercher"
+                 onAction="#handleRechercherLivre"
+                 style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight:bold;
+                        -fx-background-radius:16; -fx-cursor:hand;"/>
+         <Button fx:id="btnRetourDashboard"
+                 text="⬅ Dashboard"
+                 onAction="#handleRetourDashboard"
+                 style="-fx-background-color: #0d47a1; -fx-text-fill: white; -fx-font-weight:bold;
+                        -fx-background-radius:16; -fx-cursor:hand;"/>
+      </HBox>
+   </top>
+
+   <!-- CONTENU PRINCIPAL -->
+   <center>
+      <SplitPane dividerPositions="0.58">
+
+         <!-- TABLE LIVRES -->
+         <VBox spacing="8" style="-fx-padding:12;">
+            <Label text="📋 Liste des livres"
+                   style="-fx-font-size:14; -fx-font-weight:bold;"/>
+
+            <TableView fx:id="tableLivres" VBox.vgrow="ALWAYS" prefHeight="530">
+               <columns>
+                  <TableColumn fx:id="colId"               text="ID"          prefWidth="45"/>
+                  <TableColumn fx:id="colIsbn"             text="ISBN"        prefWidth="130"/>
+                  <TableColumn fx:id="colTitre"            text="Titre"       prefWidth="200"/>
+                  <TableColumn fx:id="colAuteur"           text="Auteur"      prefWidth="140"/>
+                  <TableColumn fx:id="colCategorie"        text="Catégorie"   prefWidth="110"/>
+                  <TableColumn fx:id="colAnneePublication" text="Année"       prefWidth="60"/>
+                  <TableColumn fx:id="colExemplaires"      text="Exemplaires" prefWidth="90"/>
+                  <TableColumn fx:id="colDisponible"       text="Disponibilité" prefWidth="110"/>
+               </columns>
+            </TableView>
+
+            <HBox spacing="8">
+               <Button text="➕ Nouveau"
+                       onAction="#handleNouveauLivre"
+                       style="-fx-background-color:#27ae60; -fx-text-fill:white;
+                              -fx-font-weight:bold; -fx-cursor:hand;"/>
+               <Button fx:id="btnSupprimer"
+                       text="🗑 Supprimer"
+                       onAction="#handleSupprimerLivre"
+                       style="-fx-background-color: #0d47a1; -fx-text-fill: white;
+                              -fx-font-weight:bold; -fx-cursor:hand;"/>
+            </HBox>
+         </VBox>
+
+         <!-- FORMULAIRE LIVRE -->
+         <VBox spacing="10" style="-fx-background-color: #F8FBFD; -fx-padding:16; -fx-border-color: #e3f2fd; -fx-border-width: 0 0 0 2;">
+            <Label text="Informations du livre"
+                   style="-fx-font-size:15; -fx-font-weight:bold;"/>
+
+            <GridPane hgap="10" vgap="8">
+
+               <Label text="ID"                  GridPane.rowIndex="0"/>
+               <TextField fx:id="idLivre"        GridPane.columnIndex="1" GridPane.rowIndex="0"
+                          disable="true" prefWidth="220"/>
+
+               <Label text="ISBN *"              GridPane.rowIndex="1"/>
+               <TextField fx:id="isbn"           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+               <Label text="Titre *"             GridPane.rowIndex="2"/>
+               <TextField fx:id="titre"          GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+               <Label text="Auteur *"            GridPane.rowIndex="3"/>
+               <TextField fx:id="auteur"         GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+               <Label text="Catégorie"           GridPane.rowIndex="4"/>
+               <ComboBox fx:id="categorieCombo"  GridPane.columnIndex="1" GridPane.rowIndex="4"
+                         prefWidth="220" promptText="-- Sélectionner --"/>
+
+               <Label text="Année publication"   GridPane.rowIndex="5"/>
+               <TextField fx:id="anneePublication" GridPane.columnIndex="1" GridPane.rowIndex="5"
+                          promptText="ex: 2024"/>
+
+               <Label text="Nb. exemplaires"     GridPane.rowIndex="6"/>
+               <TextField fx:id="nombreExemplaires" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+               <Label text="Disponible"          GridPane.rowIndex="7"/>
+               <CheckBox fx:id="disponible"      GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+            </GridPane>
+
+            <Separator/>
+
+            <HBox spacing="10">
+               <Button text="💾 Enregistrer"
+                       onAction="#handleEnregistrerLivre"
+                       style="-fx-background-color:#27ae60; -fx-text-fill:white;
+                              -fx-font-weight:bold; -fx-cursor:hand;"/>
+               <Button text="↩ Annuler"
+                       onAction="#handleAnnulerLivre"
+                       style="-fx-background-color:#95a5a6; -fx-text-fill:white;
+                              -fx-font-weight:bold; -fx-cursor:hand;"/>
+            </HBox>
+
+         </VBox>
+      </SplitPane>
+   </center>
+</BorderPane>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.javafx.CategorieController"
+            prefWidth="1150" prefHeight="750">
+
+   <top>
+      <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: linear-gradient(to right, #0d47a1, #1565c0);">
+         <padding><Insets top="8" bottom="8" left="16" right="16"/></padding>
+         <Label text="📂 Gestion des Catégories - Bibliothèque numérique" style="-fx-text-fill: white; -fx-font-size:20; -fx-font-weight:bold;"/>
+         <Region HBox.hgrow="ALWAYS"/>
+         <TextField fx:id="searchCategorie"
+                   promptText="Rechercher catégorie (libellé, description)..."
+                   prefWidth="260"
+                   style="-fx-background-radius:16; -fx-border-radius:16; -fx-padding:4;"/>
+         <Button text="🔍 Rechercher"
+                 onAction="#handleRechercherCategorie"
+                 style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight:bold; -fx-background-radius:16; -fx-padding:4 10 4 10;"/>
+         <Button fx:id="btnRetourDashboard"
+                 text="⬅ Dashboard"
+                 onAction="#handleRetourDashboard"
+                 style="-fx-background-color: #0d47a1; -fx-text-fill: white; -fx-font-weight:bold; -fx-background-radius:16; -fx-padding:4 10 4 10;"/>
+      </HBox>
+   </top>
+
+   <center>
+      <SplitPane dividerPositions="0.5">
+
+         <!-- TABLE CATEGORIES -->
+         <VBox spacing="6" style="-fx-background-color:#ffffff; -fx-padding:10; -fx-border-color:#dfe4ea; -fx-border-radius:8; -fx-background-radius:8;">
+            <padding><Insets top="6" left="6" right="6" bottom="6"/></padding>
+            <Label text="📋 Liste des catégories" style="-fx-font-size:14; -fx-font-weight:bold;"/>
+            <TableView fx:id="tableCategories" prefHeight="260" style="-fx-table-cell-border-color:#ecf0f1;">
+               <columns>
+                  <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                  <TableColumn fx:id="colLibelle" text="Libellé" prefWidth="200"/>
+                  <TableColumn fx:id="colDescription" text="Description" prefWidth="400"/>
+               </columns>
+            </TableView>
+            <HBox spacing="6" alignment="CENTER_RIGHT" style="-fx-padding:6 0 0 0;">
+               <Button fx:id="btnAjouter" text="➕ Ajouter"
+                       onAction="#handleNouvelleCategorie"
+                       style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight:bold; -fx-background-radius:16; -fx-padding:4 10 4 10;"/>
+               <Button fx:id="btnModifier" text="✏ Modifier"
+                       onAction="#handleEnregistrerCategorie"
+                       style="-fx-background-color: #1976d2; -fx-text-fill: white; -fx-font-weight:bold; -fx-background-radius:16; -fx-padding:4 10 4 10;"/>
+               <Button fx:id="btnSupprimer" text="🗑 Supprimer"
+                       onAction="#handleSupprimerCategorie"
+                       style="-fx-background-color: #0d47a1; -fx-text-fill: white; -fx-font-weight:bold; -fx-background-radius:16; -fx-padding:4 10 4 10;"/>
+            </HBox>
+         </VBox>
+
+         <!-- FORMULAIRE CATEGORIE -->
+         <VBox spacing="8" style="-fx-background-color: #F8FBFD; -fx-border-color: #e3f2fd; -fx-border-radius:8; -fx-background-radius:8;">
+            <padding><Insets top="12" left="12" right="12" bottom="12"/></padding>
+            <Label text="Informations Catégorie" style="-fx-font-size:14; -fx-font-weight:bold;"/>
+            <GridPane hgap="8" vgap="6">
+
+               <Label text="ID" GridPane.rowIndex="0"/>
+               <TextField fx:id="idCategorie" GridPane.columnIndex="1" GridPane.rowIndex="0" disable="true"/>
+
+               <Label text="Libellé" GridPane.rowIndex="1"/>
+               <TextField fx:id="libelle" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+               <Label text="Description" GridPane.rowIndex="2"/>
+               <TextArea fx:id="description" GridPane.columnIndex="1" GridPane.rowIndex="2" prefRowCount="4"/>
+
+            </GridPane>
+
+            <Separator/>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+               <Button text="💾 Enregistrer"
+                       onAction="#handleEnregistrerCategorie"
+                       style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight:bold; -fx-background-radius:20; -fx-padding:6 14 6 14;"/>
+               <Button text="↩ Annuler"
+                       onAction="#handleAnnulerCategorie"
+                       style="-fx-background-color: #e3f2fd; -fx-text-fill: #0d47a1; -fx-font-weight:bold; -fx-background-radius:20; -fx-padding:6 14 6 14;"/>
+            </HBox>
+
+         </VBox>
+
+      </SplitPane>
+   </center>
+</BorderPane>

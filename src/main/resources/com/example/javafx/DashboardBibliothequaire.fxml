@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.javafx.DashboardBiblioController"
+            prefWidth="1150" prefHeight="750" minWidth="1000" minHeight="650">
+
+   <!-- HEADER -->
+   <top>
+      <HBox spacing="15" alignment="CENTER_LEFT"
+            style="-fx-background-color: linear-gradient(to right, #0d47a1, #1565c0); -fx-padding:12 20;">
+         <Label text="📚 Bibliothécaire - Bibliothèque numérique MOMO &amp; AMINA"
+                style="-fx-text-fill: white; -fx-font-size:20px; -fx-font-weight:bold;"/>
+         <Region HBox.hgrow="ALWAYS"/>
+         <Label text="👤 Bibliothécaire"
+                style="-fx-text-fill: white; -fx-font-size:14px;"/>
+      </HBox>
+   </top>
+
+   <!-- MENU GAUCHE -->
+   <left>
+      <BorderPane prefWidth="200"
+                  style="-fx-background-color: white; -fx-border-color: #e3f2fd; -fx-border-width: 0 2 0 0;">
+
+         <!-- Partie haute : liens de navigation -->
+         <top>
+            <VBox spacing="10" style="-fx-padding:20 15 10 15;">
+               <Label text="MENU"
+                      style="-fx-text-fill: #0d47a1; -fx-font-size:18px; -fx-font-weight:bold;"/>
+               <Separator/>
+               <Button prefWidth="170" text="🏠 Dashboard"
+                       style="-fx-background-color: #e3f2fd; -fx-text-fill: #0d47a1; -fx-cursor:hand;"/>
+               <Button fx:id="btnLivres"     prefWidth="170" text="📚 Livres"
+                       onAction="#handleLivres"
+                       style="-fx-background-color: #e3f2fd; -fx-text-fill: #0d47a1; -fx-cursor:hand;"/>
+               <Button fx:id="btnCategories" prefWidth="170" text="📂 Catégories"
+                       onAction="#handleCategories"
+                       style="-fx-background-color: #e3f2fd; -fx-text-fill: #0d47a1; -fx-cursor:hand;"/>
+               <Button fx:id="btnAdherents"  prefWidth="170" text="🧑‍🎓 Adhérents"
+                       onAction="#handleAdherents"
+                       style="-fx-background-color: #e3f2fd; -fx-text-fill: #0d47a1; -fx-cursor:hand;"/>
+               <Button fx:id="btnEmprunts"   prefWidth="170" text="📖 Emprunts"
+                       onAction="#handleEmprunts"
+                       style="-fx-background-color: #e3f2fd; -fx-text-fill: #0d47a1; -fx-cursor:hand;"/>
+            </VBox>
+         </top>
+
+         <!-- Partie basse : bouton déconnexion toujours visible -->
+         <bottom>
+            <VBox spacing="6" style="-fx-padding:10 15 20 15;">
+               <Separator/>
+               <Label text="Connecté en tant que :"
+                      style="-fx-text-fill: #1565c0; -fx-font-size:11px;"/>
+               <Label text="Bibliothécaire"
+                      style="-fx-text-fill: #0d47a1; -fx-font-size:12px; -fx-font-weight:bold;"/>
+               <Button fx:id="btnDeconnexion" prefWidth="170" text="🚪 Déconnexion"
+                       onAction="#handleDeconnexion"
+                       style="-fx-background-color: #1565c0; -fx-text-fill: white;
+                              -fx-font-weight:bold; -fx-font-size:13px;
+                              -fx-padding:8; -fx-cursor:hand;"/>
+            </VBox>
+         </bottom>
+
+      </BorderPane>
+   </left>
+
+   <!-- CONTENU CENTRAL -->
+   <center>
+      <VBox spacing="18" style="-fx-padding:20; -fx-background-color: #F8FBFD;">
+
+         <Label text="📊 Tableau de Bord Bibliothécaire - Bibliothèque numérique"
+                style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill: #0d47a1;"/>
+
+         <!-- CARTES STATISTIQUES (données réelles) -->
+         <HBox spacing="16">
+
+            <VBox minWidth="150" prefWidth="165" style="-fx-background-color: #0d47a1; -fx-padding:18;
+                                          -fx-background-radius:10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);">
+               <Label text="📚 Livres disponibles"
+                      style="-fx-text-fill:white; -fx-font-size:13px;"/>
+               <Label fx:id="lblLivresDisponibles" text="0"
+                      style="-fx-text-fill:white; -fx-font-size:28px; -fx-font-weight:bold;"/>
+            </VBox>
+
+            <VBox minWidth="150" prefWidth="165" style="-fx-background-color: #66bb6a; -fx-padding:18;
+                                          -fx-background-radius:10;">
+               <Label text="🧑‍🎓 Adhérents actifs"
+                      style="-fx-text-fill:white; -fx-font-size:13px;"/>
+               <Label fx:id="lblTotalAdherents" text="0"
+                      style="-fx-text-fill:white; -fx-font-size:28px; -fx-font-weight:bold;"/>
+            </VBox>
+
+            <VBox minWidth="150" prefWidth="165" style="-fx-background-color: #ff9800; -fx-padding:18;
+                                          -fx-background-radius:10;">
+               <Label text="📖 Emprunts en cours" wrapText="true"
+                      style="-fx-text-fill:white; -fx-font-size:13px;"/>
+               <Label fx:id="lblEmpruntsEnCours" text="0"
+                      style="-fx-text-fill:white; -fx-font-size:28px; -fx-font-weight:bold;"/>
+            </VBox>
+
+            <VBox minWidth="150" prefWidth="165" style="-fx-background-color: #e53935; -fx-padding:18;
+                                          -fx-background-radius:10;">
+               <Label text="⚠ Retards"
+                      style="-fx-text-fill:white; -fx-font-size:13px;"/>
+               <Label fx:id="lblRetards" text="0"
+                      style="-fx-text-fill:white; -fx-font-size:28px; -fx-font-weight:bold;"/>
+            </VBox>
+
+            <VBox minWidth="150" prefWidth="165" style="-fx-background-color: #8e24aa; -fx-padding:18;
+                                          -fx-background-radius:10;">
+               <Label text="📅 Emprunts du mois" wrapText="true"
+                      style="-fx-text-fill:white; -fx-font-size:13px;"/>
+               <Label fx:id="lblEmpruntsduMois" text="0"
+                      style="-fx-text-fill:white; -fx-font-size:28px; -fx-font-weight:bold;"/>
+            </VBox>
+
+         </HBox>
+
+         <!-- EMPRUNTS EN COURS -->
+         <Label text="⏳ Emprunts en cours"
+                style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+
+         <TableView fx:id="tableEnCours" prefHeight="200">
+            <columns>
+               <TableColumn fx:id="colECAdherent"    text="Adhérent"      prefWidth="180"/>
+               <TableColumn fx:id="colECLivre"       text="Livre"         prefWidth="220"/>
+               <TableColumn fx:id="colECDateEmprunt" text="Date emprunt"  prefWidth="120"/>
+               <TableColumn fx:id="colECDateRetour"  text="Retour prévu"  prefWidth="120"/>
+               <TableColumn fx:id="colECStatut"      text="Statut"        prefWidth="120"/>
+            </columns>
+            <placeholder><Label text="Aucun emprunt en cours." style="-fx-text-fill:#999;"/></placeholder>
+         </TableView>
+
+         <!-- LISTE DES RETARDS -->
+         <Label text="⚠ Liste des retards"
+                style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#0d47a1;"/>
+
+         <TableView fx:id="tableRetards" prefHeight="170">
+            <columns>
+               <TableColumn fx:id="colRetAdherent"         text="Adhérent"      prefWidth="200"/>
+               <TableColumn fx:id="colRetLivre"            text="Livre"         prefWidth="230"/>
+               <TableColumn fx:id="colRetDateRetourPrevue" text="Retour prévu"  prefWidth="130"/>
+               <TableColumn fx:id="colRetPenalite"         text="Pénalité"      prefWidth="120"/>
+            </columns>
+            <placeholder><Label text="Aucun retard. 🎉" style="-fx-text-fill:green;"/></placeholder>
+         </TableView>
+
+      </VBox>
+   </center>
+
+</BorderPane>

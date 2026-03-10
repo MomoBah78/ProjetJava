@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane prefHeight="750.0" prefWidth="1150.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.javafx.AuthenController"
+            style="-fx-background-color: linear-gradient(to bottom right, #e3f2fd, #FFFFFF);
+                   -fx-background-size: cover;
+                   -fx-background-position: center center;">
+
+   <!-- PARTIE GAUCHE : PRESENTATION -->
+   <left>
+      <AnchorPane prefWidth="350.0" style="-fx-background-color: linear-gradient(to bottom, #0d47a1, #1565c0);
+                  -fx-background-radius: 0 20 20 0;">
+
+         <children>
+
+            <Text layoutX="70" layoutY="160"
+                  fill="white"
+                  text="📚 MOMO &amp; AMINA">
+               <font>
+                  <Font name="System Bold" size="36"/>
+               </font>
+            </Text>
+
+            <Text layoutX="80" layoutY="200"
+                  fill="white"
+                  text="Bibliothèque numérique">
+               <font>
+                  <Font name="System Bold" size="28"/>
+               </font>
+            </Text>
+
+            <Text layoutX="50" layoutY="260"
+                  fill="white"
+                  text="Système moderne de gestion">
+               <font>
+                  <Font size="15"/>
+               </font>
+            </Text>
+
+            <Text layoutX="55" layoutY="290"
+                  fill="white"
+                  text="des livres et des emprunts">
+               <font>
+                  <Font size="15"/>
+               </font>
+            </Text>
+
+            <Text layoutX="80" layoutY="360"
+                  fill="white"
+                  text="📖 Gestion des livres">
+               <font>
+                  <Font size="14"/>
+               </font>
+            </Text>
+
+            <Text layoutX="80" layoutY="390"
+                  fill="white"
+                  text="👥 Gestion des utilisateurs">
+               <font>
+                  <Font size="14"/>
+               </font>
+            </Text>
+
+            <Text layoutX="80" layoutY="420"
+                  fill="white"
+                  text="📊 Statistiques complètes">
+               <font>
+                  <Font size="14"/>
+               </font>
+            </Text>
+
+         </children>
+
+      </AnchorPane>
+   </left>
+
+
+   <!-- PARTIE DROITE : AUTHENTIFICATION -->
+   <center>
+
+      <AnchorPane prefWidth="350">
+
+         <children>
+
+            <!-- TITRE -->
+            <Text layoutX="90" layoutY="110"
+                  fill="#0d47a1"
+                  text="🔐 Connexion - Bibliothèque numérique">
+               <font>
+                  <Font name="System Bold" size="26"/>
+               </font>
+            </Text>
+
+
+            <!-- DESCRIPTION -->
+            <Text layoutX="65" layoutY="140"
+                  text="Connectez-vous pour accéder au système">
+               <font>
+                  <Font size="12"/>
+               </font>
+            </Text>
+
+
+            <!-- USERNAME -->
+            <TextField fx:id="textNomUtilisateur"
+                       layoutX="75"
+                       layoutY="190"
+                       prefWidth="210"
+                       promptText="👤 Nom Utilisateur"
+                       style="-fx-background-color: white; -fx-background-radius:10; -fx-border-radius:10; -fx-border-color:#1565c0; -fx-border-width:2;" />
+
+
+            <!-- PASSWORD -->
+            <PasswordField fx:id="PasswordMotDePasse"
+                           layoutX="75"
+                           layoutY="250"
+                           prefWidth="210"
+                           promptText="🔑 Mot de Passe"
+                           style="-fx-background-color: white; -fx-background-radius:10; -fx-border-radius:10; -fx-border-color:#1565c0; -fx-border-width:2;" />
+
+
+            <!-- BOUTON -->
+            <Button fx:id="btnConnection"
+                    layoutX="110"
+                    layoutY="310"
+                    mnemonicParsing="false"
+                    onAction="#handleLogin"
+                    prefHeight="42"
+                    prefWidth="140"
+                    text="Se connecter"
+                    textFill="white"
+                    style="-fx-background-color: linear-gradient(to right, #0d47a1, #1565c0); -fx-background-radius:25; -fx-text-fill: white;">
+
+               <font>
+                  <Font name="System Bold" size="13"/>
+               </font>
+
+            </Button>
+
+            <!-- MESSAGE LABEL -->
+            <Label fx:id="messageLabel"
+                   layoutX="75"
+                   layoutY="360"
+                   prefWidth="210"
+                   textAlignment="CENTER"
+                   wrapText="true"
+                   style="-fx-text-fill: red; -fx-font-size: 11px;" />
+
+            <!-- LIEN -->
+            <Hyperlink fx:id="HyperlinkMotdepasseOublie"
+                       layoutX="110"
+                       layoutY="370"
+                       text="Mot de passe oublié ?">
+               <font>
+                  <Font size="12"/>
+               </font>
+            </Hyperlink>
+
+
+            <!-- FOOTER -->
+            <Text layoutX="70"
+                  layoutY="430"
+                  fill="#777777"
+                  text="© 2026 Bibliothèque numérique MOMO &amp; AMINA">
+               <font>
+                  <Font size="11"/>
+               </font>
+            </Text>
+
+         </children>
+
+      </AnchorPane>
+
+   </center>
+
+</BorderPane>

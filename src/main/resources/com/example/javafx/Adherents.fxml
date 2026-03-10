@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.javafx.AdherentController"
+            prefWidth="1150" prefHeight="750">
+
+   <!-- BARRE HAUTE -->
+   <top>
+      <HBox spacing="10" alignment="CENTER_LEFT"
+            style="-fx-background-color: linear-gradient(to right, #0d47a1, #1565c0); -fx-padding:10 16;">
+         <Label text="🧑‍🎓 Gestion des Adhérents - Bibliothèque numérique"
+                style="-fx-text-fill:white; -fx-font-size:20; -fx-font-weight:bold;"/>
+         <Region HBox.hgrow="ALWAYS"/>
+         <TextField fx:id="searchAdherent"
+                    promptText="🔍 Rechercher (matricule, nom, prénom, email)..."
+                    prefWidth="300"
+                    style="-fx-background-radius:16; -fx-border-radius:16; -fx-padding:4;"/>
+         <Button text="Rechercher"
+                 onAction="#handleRechercherAdherent"
+                 style="-fx-background-color: #1565c0; -fx-text-fill: white;
+                        -fx-font-weight:bold; -fx-background-radius:16; -fx-cursor:hand;"/>
+         <Button fx:id="btnRetourDashboard"
+                 text="⬅ Dashboard"
+                 onAction="#handleRetourDashboard"
+                 style="-fx-background-color: #0d47a1; -fx-text-fill: white;
+                        -fx-font-weight:bold; -fx-background-radius:16; -fx-cursor:hand;"/>
+      </HBox>
+   </top>
+
+   <!-- CONTENU PRINCIPAL -->
+   <center>
+      <VBox spacing="0">
+
+         <!-- PARTIE HAUTE : Table + Formulaire -->
+         <SplitPane dividerPositions="0.60" VBox.vgrow="ALWAYS">
+
+            <!-- TABLE ADHÉRENTS -->
+            <VBox spacing="8" style="-fx-padding:12;">
+               <Label text="📋 Liste des adhérents"
+                      style="-fx-font-size:14; -fx-font-weight:bold;"/>
+
+               <TableView fx:id="tableAdherents" VBox.vgrow="ALWAYS" prefHeight="320">
+                  <columns>
+                     <TableColumn fx:id="colId"               text="ID"               prefWidth="45"/>
+                     <TableColumn fx:id="colMatricule"         text="Matricule"        prefWidth="110"/>
+                     <TableColumn fx:id="colNom"               text="Nom"              prefWidth="120"/>
+                     <TableColumn fx:id="colPrenom"            text="Prénom"           prefWidth="120"/>
+                     <TableColumn fx:id="colEmail"             text="Email"            prefWidth="180"/>
+                     <TableColumn fx:id="colTelephone"         text="Téléphone"        prefWidth="110"/>
+                     <TableColumn fx:id="colAdresse"           text="Adresse"          prefWidth="160"/>
+                     <TableColumn fx:id="colDateInscription"   text="Date inscription" prefWidth="130"/>
+                     <TableColumn fx:id="colActif"             text="Statut"           prefWidth="90"/>
+                  </columns>
+               </TableView>
+
+               <!-- BOUTONS ACTION -->
+               <HBox spacing="8">
+                  <Button text="➕ Inscrire"
+                          onAction="#handleEnregistrerAdherent"
+                          style="-fx-background-color: #1565c0; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+                  <Button text="✏ Modifier"
+                          onAction="#handleModifierAdherent"
+                          style="-fx-background-color: #1565c0; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+                  <Button fx:id="btnSupprimer"
+                          text="🗑 Supprimer"
+                          onAction="#handleSupprimerAdherent"
+                          style="-fx-background-color: #0d47a1; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+                  <Button text="🔄 Suspendre / Réactiver"
+                          onAction="#handleSuspendreReactiver"
+                          style="-fx-background-color: #1976d2; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+               </HBox>
+            </VBox>
+
+            <!-- FORMULAIRE -->
+            <VBox spacing="10" style="-fx-background-color: #F8FBFD; -fx-padding:16; -fx-border-color: #e3f2fd; -fx-border-width: 0 0 0 2;">
+               <Label text="Informations adhérent"
+                      style="-fx-font-size:15; -fx-font-weight:bold;"/>
+
+               <GridPane hgap="10" vgap="8">
+                  <Label text="ID"               GridPane.rowIndex="0"/>
+                  <TextField fx:id="idAdherent"  GridPane.columnIndex="1" GridPane.rowIndex="0"
+                             disable="true" prefWidth="210"/>
+
+                  <Label text="Matricule *"       GridPane.rowIndex="1"/>
+                  <TextField fx:id="matricule"    GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                  <Label text="Nom *"             GridPane.rowIndex="2"/>
+                  <TextField fx:id="nom"          GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                  <Label text="Prénom *"          GridPane.rowIndex="3"/>
+                  <TextField fx:id="prenom"       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                  <Label text="Email"             GridPane.rowIndex="4"/>
+                  <TextField fx:id="email"        GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                  <Label text="Téléphone"         GridPane.rowIndex="5"/>
+                  <TextField fx:id="telephone"    GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                  <Label text="Adresse"           GridPane.rowIndex="6"/>
+                  <TextField fx:id="adresse"      GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+                  <Label text="Date inscription"  GridPane.rowIndex="7"/>
+                  <TextField fx:id="dateInscription" GridPane.columnIndex="1" GridPane.rowIndex="7"
+                             disable="true"/>
+
+                  <Label text="Compte actif"      GridPane.rowIndex="8"/>
+                  <CheckBox fx:id="actif"         GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+               </GridPane>
+
+               <Separator/>
+               <HBox spacing="10">
+                  <Button text="💾 Enregistrer"
+                          onAction="#handleEnregistrerAdherent"
+                          style="-fx-background-color: #1565c0; -fx-text-fill: white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+                  <Button text="↩ Annuler"
+                          onAction="#handleAnnulerAdherent"
+                          style="-fx-background-color:#95a5a6; -fx-text-fill:white;
+                                 -fx-font-weight:bold; -fx-cursor:hand;"/>
+               </HBox>
+            </VBox>
+         </SplitPane>
+
+         <Separator/>
+
+         <!-- PARTIE BASSE : Historique emprunts -->
+         <VBox spacing="6" style="-fx-padding:10 12;" prefHeight="220">
+            <Label text="📖 Historique des emprunts de l'adhérent sélectionné"
+                   style="-fx-font-size:13; -fx-font-weight:bold; -fx-text-fill:#0d47a1;"/>
+
+            <TableView fx:id="tableHistorique" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colEmpLivre"                text="Titre du livre"        prefWidth="250"/>
+                  <TableColumn fx:id="colEmpDateEmprunt"          text="Date emprunt"          prefWidth="120"/>
+                  <TableColumn fx:id="colEmpDateRetourPrevue"     text="Retour prévu"          prefWidth="120"/>
+                  <TableColumn fx:id="colEmpDateRetourEffective"  text="Retour effectif"       prefWidth="130"/>
+                  <TableColumn fx:id="colEmpStatut"               text="Statut"                prefWidth="100"/>
+                  <TableColumn fx:id="colEmpPenalite"             text="Pénalité (FCFA)"       prefWidth="120"/>
+               </columns>
+               <placeholder>
+                  <Label text="Sélectionnez un adhérent pour voir son historique d'emprunts."
+                         style="-fx-text-fill:#999;"/>
+               </placeholder>
+            </TableView>
+         </VBox>
+
+      </VBox>
+   </center>
+
+</BorderPane>

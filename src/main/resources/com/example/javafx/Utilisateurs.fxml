@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="750.0" prefWidth="1150.0"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.javafx.UtilisateursController">
+
+   <!-- TOP BAR -->
+   <top>
+      <HBox spacing="15" alignment="CENTER_LEFT"
+            style="-fx-background-color: linear-gradient(to right, #0d47a1, #1565c0); -fx-padding:15 20;">
+
+         <Label text="👥  Gestion des Utilisateurs - Bibliothèque numérique"
+                style="-fx-text-fill:white; -fx-font-size:20; -fx-font-weight:bold;"/>
+
+         <Region HBox.hgrow="ALWAYS"/>
+
+         <!-- Bouton retour Dashboard -->
+         <Button fx:id="btnRetourDashboard"
+                 text="⬅ Retour Dashboard"
+                 onAction="#handleRetourDashboard"
+                 style="-fx-background-color: #0d47a1; -fx-text-fill: white;
+                        -fx-font-weight:bold; -fx-cursor:hand;"/>
+
+         <TextField fx:id="searchUser"
+                    promptText="🔍 Rechercher utilisateur..."
+                    prefWidth="260"/>
+      </HBox>
+   </top>
+
+   <!-- CENTER CONTENT -->
+   <center>
+      <SplitPane dividerPositions="0.62">
+
+         <!-- TABLE + BOUTONS D'ACTION -->
+         <VBox spacing="10" style="-fx-padding:15;">
+
+            <Label text="Liste des utilisateurs"
+                   style="-fx-font-size:16; -fx-font-weight:bold;"/>
+
+            <TableView fx:id="tableUtilisateurs" VBox.vgrow="ALWAYS" prefHeight="580">
+               <columns>
+                  <TableColumn fx:id="colId"                text="ID"                  prefWidth="50"/>
+                  <TableColumn fx:id="colLogin"             text="Login"               prefWidth="120"/>
+                  <TableColumn fx:id="colNom"               text="Nom"                 prefWidth="120"/>
+                  <TableColumn fx:id="colPrenom"            text="Prénom"              prefWidth="120"/>
+                  <TableColumn fx:id="colEmail"             text="Email"               prefWidth="180"/>
+                  <TableColumn fx:id="colProfil"            text="Profil"              prefWidth="130"/>
+                  <TableColumn fx:id="colActif"             text="Statut"              prefWidth="90"/>
+                  <TableColumn fx:id="colDateCreation"      text="Date création"       prefWidth="130"/>
+                  <TableColumn fx:id="colDerniereConnexion" text="Dernière connexion"  prefWidth="150"/>
+               </columns>
+            </TableView>
+
+            <!-- BOUTONS ACTION -->
+            <HBox spacing="8">
+               <Button text="➕ Ajouter"            onAction="#handleAjouter"
+                       style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight:bold; -fx-cursor:hand;"/>
+               <Button text="✏ Modifier"            onAction="#handleModifier"
+                       style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight:bold; -fx-cursor:hand;"/>
+               <Button text="🗑 Supprimer"           onAction="#handleSupprimer"
+                       style="-fx-background-color: #0d47a1; -fx-text-fill: white; -fx-font-weight:bold; -fx-cursor:hand;"/>
+               <Button text="🔑 Réinit. mot de passe" onAction="#handleReinitialiserMotDePasse"
+                       style="-fx-background-color: #1976d2; -fx-text-fill: white; -fx-font-weight:bold; -fx-cursor:hand;"/>
+               <Button text="🔄 Activer / Désactiver"  onAction="#handleActiverDesactiver"
+                       style="-fx-background-color: #e3f2fd; -fx-text-fill: #0d47a1; -fx-font-weight:bold; -fx-cursor:hand;"/>
+            </HBox>
+         </VBox>
+
+         <!-- FORMULAIRE -->
+         <VBox spacing="12" style="-fx-background-color: #F8FBFD; -fx-padding:20; -fx-border-color: #e3f2fd; -fx-border-width: 0 0 0 2;">
+
+            <Label text="Informations utilisateur"
+                   style="-fx-font-size:16; -fx-font-weight:bold;"/>
+
+            <GridPane hgap="10" vgap="10">
+
+               <Label text="ID"                  GridPane.rowIndex="0"/>
+               <TextField fx:id="idUser"         GridPane.columnIndex="1" GridPane.rowIndex="0" disable="true" prefWidth="200"/>
+
+               <Label text="Login"               GridPane.rowIndex="1"/>
+               <TextField fx:id="login"          GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+
+               <Label text="Mot de passe"        GridPane.rowIndex="2"/>
+               <PasswordField fx:id="motDePasse" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="200"/>
+
+               <Label text="Nom"                 GridPane.rowIndex="3"/>
+               <TextField fx:id="nom"            GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+               <Label text="Prénom"              GridPane.rowIndex="4"/>
+               <TextField fx:id="prenom"         GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+               <Label text="Email"               GridPane.rowIndex="5"/>
+               <TextField fx:id="email"          GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+               <Label text="Profil"              GridPane.rowIndex="6"/>
+               <ComboBox fx:id="profil"          GridPane.columnIndex="1" GridPane.rowIndex="6" prefWidth="200"/>
+
+               <Label text="Compte actif"        GridPane.rowIndex="7"/>
+               <CheckBox fx:id="actif"           GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+               <Label text="Date création"       GridPane.rowIndex="8"/>
+               <TextField fx:id="dateCreation"   GridPane.columnIndex="1" GridPane.rowIndex="8" disable="true"/>
+
+               <Label text="Dernière connexion"  GridPane.rowIndex="9"/>
+               <TextField fx:id="derniereConnexion" GridPane.columnIndex="1" GridPane.rowIndex="9" disable="true"/>
+
+            </GridPane>
+
+            <Separator/>
+
+            <HBox spacing="10">
+               <Button text="💾 Enregistrer" onAction="#handleEnregistrer"
+                       style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight:bold; -fx-cursor:hand;"/>
+               <Button text="✖ Annuler"      onAction="#handleAnnuler"
+                       style="-fx-background-color: #e3f2fd; -fx-text-fill: #0d47a1; -fx-font-weight:bold; -fx-cursor:hand;"/>
+            </HBox>
+
+         </VBox>
+      </SplitPane>
+   </center>
+
+</BorderPane>
